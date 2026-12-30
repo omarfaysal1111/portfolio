@@ -28,8 +28,9 @@ h2{line-height:1.08;letter-spacing:-.02em}
 h3{font-size:22px;font-weight:500;line-height:1.4}
 .lead{color:var(--soft);max-width:60ch;margin-top:14px}
 a{color:inherit;text-underline-offset:5px}
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.still *{animation-play-state:paused!important}
+:focus-visible{outline:3px solid light-dark(#b23c0a,#ffc23d);outline-offset:3px}
+header :focus-visible,.hero :focus-visible,.prod :focus-visible,footer :focus-visible{outline-color:#ffc23d}
+.still *,.off *{animation-play-state:paused!important}
 .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:translateY(26px) scale(.97)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -37,25 +38,31 @@ a{color:inherit;text-underline-offset:5px}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;align-items:center;gap:20px;padding:8px max(16px,calc((100vw - 1240px)/2),5vw);}
-header b{font-weight:500;font-size:18px;white-space:nowrap}
-nav{display:flex;gap:22px;margin-inline-start:auto}
-nav a{text-decoration:none;font-size:15px;padding:10px 0;white-space:nowrap}nav a:hover{color:var(--rose)}
-#still{font:500 15px "Readex Pro",sans-serif;color:var(--ivory);background:none;border:1px solid #7fae9d;border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer}#still:hover{border-color:var(--rose)}
-@media(max-width:760px){nav{display:none}#still{margin-inline-start:auto}}
+.skip{position:absolute;left:16px;top:-60px;z-index:9;background:#fff;color:#14201b;padding:12px 18px;border-radius:0 0 12px 12px}.skip:focus{top:0}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;align-items:center;gap:20px;padding:8px max(16px,calc((100vw - 1240px)/2),5vw)}
+header>b{font-weight:500;font-size:18px;white-space:nowrap;margin-inline-end:auto}
+nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0;white-space:nowrap}nav a:hover{color:#ffc23d}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:500;text-decoration:none;border:2px solid transparent;touch-action:manipulation;transition:transform .25s cubic-bezier(.3,2,.5,1)}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}.btn:active{transform:scale(.96)}
+.main{background:#ffc23d;color:#14201b}.ghost{border-color:#7fae9d;color:#fff}
+header .btn{min-height:44px;padding:0 20px}
+#menu{display:none;font:500 16px "Readex Pro",sans-serif;color:#fff;background:none;border:2px solid #7fae9d;border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:manipulation}
+@media(max-width:820px){header{gap:10px}#menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;background:#0c2f27;flex-direction:column;gap:0;padding:8px 5vw 16px}nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid #1f5f4f;font-size:18px}nav a:last-child{border:0}}
 </style>
+<a class="skip" href="#work">Skip to my work</a>
 <header>
   <b>Omar Faysal</b>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#work">Work</a>
-    <a href="#products">My ideas</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#products">My ideas</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
   </nav>
-  <button id="still" type="button" aria-pressed="false">Pause motion</button>
+  <a class="btn main" href="#contact">Contact</a>
 </header>
+<main>
 
 <style>
 .hero{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(24px,3vw,44px) 0}
@@ -66,6 +73,7 @@ nav a{text-decoration:none;font-size:15px;padding:10px 0;white-space:nowrap}nav 
 @keyframes drop{from{transform:translateY(-70px) rotate(14deg)}}
 .hero h1+p{font-size:clamp(21px,2.4vw,28px);line-height:1.3;font-weight:500;margin-top:22px}
 .hero p+p{color:#dcebe2;margin-top:14px;max-width:50ch;font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.hero>div:last-child{position:relative}#still{position:absolute;right:0;bottom:14px;z-index:2;font:500 14px "Readex Pro",sans-serif;color:#fff;background:#0c2f27;border:1px solid #7fae9d;border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer}
 .hero>div:first-child{padding-bottom:36px}.hero>div:last-child{align-self:end}
 .say{position:relative;width:fit-content;max-width:100%;margin:0 auto 4px;background:#fff;color:#14201b;border-radius:18px;padding:10px 20px;font-weight:500;min-height:46px}
 .say::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);border:9px solid transparent;border-top-color:#fff}
@@ -83,15 +91,18 @@ svg *{transform-box:fill-box}
 .toast{animation:toast 4s ease-in-out infinite}@keyframes toast{0%,12%,88%,100%{transform:translateY(-34px);opacity:0}22%,78%{transform:none;opacity:1}}
 @media(max-width:480px){.say{min-height:71px;display:flex;align-items:center}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div:first-child{padding-bottom:0}}
+@media(min-width:861px) and (max-height:780px){.me{width:118px;margin:0 0 16px}.hero h1{font-size:84px}.hero h1+p{margin-top:14px}.acts{margin-top:18px}.hero>div:first-child{padding-bottom:24px}}
 </style>
 <section class="band hero">
   <div>
-    <img class="me" src="omar.jpg" width="720" height="720" alt="Portrait of Omar Faysal in front of a wooden bookshelf">
+    <img class="me" src="omar.webp" width="480" height="480" fetchpriority="high" alt="Portrait of Omar Faysal in front of a wooden bookshelf">
     <h1 id="name" aria-label="Omar Faysal">Omar Faysal</h1>
-    <p>A software architect who started with robots</p>
-    <p>I write code for devices, for apps and for the systems behind them. I studied mechatronics and have worked in software since 2019, from Egypt.</p>
+    <p>I build apps, the systems behind them, and the odd robot</p>
+    <p>Software architect in Egypt, working remotely since 2019. Stores, warehouses and delivery teams run on what I make.</p>
+    <div class="acts"><a class="btn main" href="#work">See what I've built</a><a class="btn ghost" href="#contact">Talk to me</a></div>
   </div>
   <div>
+    <button id="still" type="button" aria-pressed="false">Pause motion</button>
     <p class="say" id="say" aria-live="polite">Hi, I'm the robot. Tap me.</p>
     <svg viewBox="0 0 600 520" aria-label="A waving robot wired to a chip and a phone, with a delivery truck driving past">
       <circle cx="300" cy="262" r="232" fill="#1f5f4f"/><rect y="452" width="600" height="68" fill="#0c2f27"/>
@@ -122,32 +133,8 @@ svg *{transform-box:fill-box}
 </section>
 
 <style>
-.about{background:var(--bg);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,5vw,80px)}
-.about p{font-size:18px;max-width:64ch}.about p+p{margin-top:18px;color:var(--soft)}
-@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band about" id="about">
-  <h2>From a robot in a library to systems serving a thousand schools</h2>
-  <div>
-    <p>I studied mechatronics engineering at Mansoura University, where hardware meets code. I programmed a robot that moves through a library by itself and recognizes objects, a project that joined the two.</p>
-    <p>Then I moved into mobile through Flutter, and into the systems behind the app, until I became the architect responsible for the whole picture: at Sawqny, then at ABN in Saudi Arabia, and in my freelance projects.</p>
-    <p>Today I'm going back to where I began: learning PLC programming to build the control system for a real concrete plant.</p>
-  </div>
-</section>
-
-<style>
-.sk{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:8px clamp(20px,3vw,48px);border-top:1px solid var(--line);padding-block:24px}
-.sk:first-child{margin-top:36px}.sk h3{font-size:22px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips li{background:light-dark(#fff,#2a4036);border-radius:99px;padding:5px 15px;font-size:15px;line-height:1.5;transition:transform .3s cubic-bezier(.3,2.2,.5,1),background .2s,color .2s}.chips li:hover{transform:translateY(-5px) rotate(-3deg);background:#ffc23d;color:#14201b}.sk p{font-size:16px}.sk p:last-child{color:var(--soft);font-size:15px}
-@media(max-width:860px){.sk{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band more" id="skills">
-  <h2>Every skill, and where I've used it</h2>
-  <div id="sks"></div>
-</section>
-
-<style>
 .nums{background:var(--rose);color:#14201b;padding-block:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.nums b{display:block;font:600 clamp(42px,5.4vw,68px)/1.1 Fredoka,"Readex Pro",sans-serif;letter-spacing:-.03em}.nums span{font-size:15px;line-height:1.6}.nums p{margin-top:8px}
+.nums b{display:block;font:600 clamp(42px,5.4vw,68px)/1.1 Fredoka,"Readex Pro",sans-serif;letter-spacing:-.03em}.nums span{font-size:16px;line-height:1.6}.nums p{margin-top:8px}
 @media(max-width:800px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band nums" aria-label="Results">
@@ -161,7 +148,7 @@ svg *{transform-box:fill-box}
 .case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,5vw,80px);padding-block:36px;border-top:1px solid var(--line)}
 .case:first-of-type{margin-top:40px}
 .case h3{font-size:clamp(23px,2.6vw,30px);line-height:1.4}.case h3{line-height:1.15;letter-spacing:-.015em}
-.who{color:var(--soft);font-size:15px;margin-top:8px}
+.who{color:var(--soft);font-size:16px;margin-top:8px}
 .res{margin-top:20px;color:var(--acc);font-weight:500;font-size:18px;line-height:1.6;max-width:34ch}
 .case dt{font-weight:500}.case dd{color:var(--soft);margin-bottom:16px;max-width:66ch}
 .case li{padding-inline-start:18px;position:relative;margin-top:4px}.case li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:8px;height:1px;background:var(--acc)}
@@ -172,7 +159,7 @@ svg *{transform-box:fill-box}
 .fly{animation:fly 3.6s cubic-bezier(.6,0,.3,1) infinite}@keyframes fly{0%,30%{transform:none}65%,100%{transform:translateX(196px)}}
 .route{offset-path:path("M40 120C90 20 150 150 205 80S310 40 336 56");offset-rotate:0deg;animation:route 5s ease-in-out infinite alternate}@keyframes route{to{offset-distance:100%}}
 .scan{animation:scan 2s ease-in-out infinite alternate}@keyframes scan{to{transform:translateY(84px)}}
-.stack{font-size:14px;color:var(--fg)}
+.stack{font-size:16px;color:var(--fg)}
 @media(max-width:800px){.case{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="work">
@@ -183,7 +170,7 @@ svg *{transform-box:fill-box}
 <style>
 .more{background:var(--bg2)}
 .rows{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,80px)}
-.rows div{border-top:1px solid var(--line);padding-block:20px}.rows h3{font-size:18px}.rows p{color:var(--soft);font-size:15px;margin-top:4px}
+.rows div{border-top:1px solid var(--line);padding-block:20px}.rows h3{font-size:18px}.rows p{color:var(--soft);font-size:16px;margin-top:4px}
 @media(max-width:700px){.rows{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="more" style="padding-top:0">
@@ -192,10 +179,20 @@ svg *{transform-box:fill-box}
 </section>
 
 <style>
+.sk{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:8px clamp(20px,3vw,48px);border-top:1px solid var(--line);padding-block:24px}
+.sk:first-child{margin-top:36px}.sk h3{font-size:22px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips li{background:light-dark(#fff,#2a4036);border-radius:99px;padding:5px 15px;font-size:16px;line-height:1.5;transition:transform .3s cubic-bezier(.3,2.2,.5,1),background .2s,color .2s}.chips li:hover{transform:translateY(-5px) rotate(-3deg);background:#ffc23d;color:#14201b}.sk p{font-size:16px}.sk p:last-child{color:var(--soft);font-size:16px}
+@media(max-width:860px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band more" id="skills">
+  <h2>Every skill, and where I've used it</h2>
+  <div id="sks"></div>
+</section>
+
+<style>
 .prod{background:var(--blue);color:#fff}.prod .lead{color:#dcebe2}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#5f9a86;border:1px solid #5f9a86;margin-top:36px}
 .pg{gap:16px!important;background:none!important;border:0!important}.pg article{border-radius:24px;background:#0c2f27;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}.pg article:nth-child(odd):hover{transform:rotate(-1.6deg) scale(1.015)}.pg article:nth-child(even):hover{transform:rotate(1.6deg) scale(1.015)}.pg article{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column}
-.pg h3{font-size:26px}.pg p{color:#dcebe2;margin-top:10px}.pg small{margin-top:auto;padding-top:18px;font-size:15px;color:#ffcf85}.pg .stack{color:var(--ivory);margin-top:12px}
+.pg h3{font-size:26px}.pg p{color:#dcebe2;margin-top:10px}.pg small{margin-top:auto;padding-top:18px;font-size:16px;color:#ffcf85}.pg .stack{color:var(--ivory);margin-top:12px}
 @media(max-width:700px){.pg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band prod" id="products">
@@ -208,7 +205,7 @@ svg *{transform-box:fill-box}
 .job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px clamp(20px,4vw,64px);border-top:1px solid var(--line);padding-block:24px}
 .job:first-child{margin-top:36px}.job time{color:var(--acc);font-weight:500}.job p{color:var(--soft);max-width:70ch;margin-top:6px}
 .edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,4vw,64px);border-top:1px solid var(--line);padding-top:28px;margin-top:12px}
-.edu p,.edu li{color:var(--soft);font-size:15px;margin-top:6px}
+.edu p,.edu li{color:var(--soft);font-size:16px;margin-top:6px}
 @media(max-width:800px){.job,.edu{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band more" id="experience">
@@ -223,19 +220,35 @@ svg *{transform-box:fill-box}
 </section>
 
 <style>
+.about{background:var(--bg);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,5vw,80px)}
+.about p{font-size:18px;max-width:64ch}.about p+p{margin-top:18px;color:var(--soft)}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <h2>From a robot in a library to systems serving a thousand schools</h2>
+  <div>
+    <p>I studied mechatronics engineering at Mansoura University, where hardware meets code. I programmed a robot that moves through a library by itself and recognizes objects, a project that joined the two.</p>
+    <p>Then I moved into mobile through Flutter, and into the systems behind the app, until I became the architect responsible for the whole picture: at Sawqny, then at ABN in Saudi Arabia, and in my freelance projects.</p>
+    <p>Today I'm going back to where I began: learning PLC programming to build the control system for a real concrete plant.</p>
+  </div>
+</section>
+
+</main>
+
+<style>
 footer{background:var(--ink);color:var(--ivory)}
 footer .lead{color:#b3c2b8}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
-.mail a{font:300 clamp(22px,4vw,44px)/1.2 "Readex Pro",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mail a{padding-block:10px;font:300 clamp(22px,4vw,44px)/1.2 "Readex Pro",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 #copy:hover{transform:rotate(-3deg) scale(1.06)}
 #copy{transition:transform .3s cubic-bezier(.3,2,.5,1);font:500 15px "Readex Pro",sans-serif;background:var(--ivory);color:var(--ink);border:0;border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer}
 .links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;padding-top:20px;border-top:1px solid #35463d}.links a{padding:10px 0}
 </style>
 <footer class="band" id="contact">
-  <h2>Say hello</h2>
-  <p class="lead">About a job, a project or an idea. I work remotely.</p>
-  <div class="mail"><a dir="ltr" href="mailto:omarfaysal44@gmail.com">omarfaysal44@gmail.com</a><button id="copy" type="button" aria-live="polite">Copy email</button></div>
-  <div class="links"><a href="https://www.linkedin.com/in/omar-faysal-301050220">LinkedIn</a><a href="https://github.com/omarfaysal1111">GitHub</a></div>
+  <h2>Tell me what you're building</h2>
+  <p class="lead">A job, a project or a half-formed idea. Email is the fastest way to reach me.</p>
+  <div class="mail"><a dir="ltr" href="mailto:omarfaysal44@gmail.com?subject=Hello%20Omar">omarfaysal44@gmail.com</a><button id="copy" type="button" aria-live="polite">Copy email</button></div>
+  <div class="links"><a href="https://www.linkedin.com/in/omar-faysal-301050220">Message me on LinkedIn</a><a href="https://github.com/omarfaysal1111">See my code on GitHub</a></div>
 </footer>
 
 <script>
@@ -301,7 +314,6 @@ schools:`<path d="M30 140V74l54-34 54 34v66z" fill="#fff"/><path d="M22 78l62-42
 $('cases').innerHTML=cases.map(c=>`<article class="case" id="${c.id}"><div><h3>${t(c.h)}</h3><p class="who">${t(c.w)}</p><p class="res">${t(c.r)}</p><svg class="scene" viewBox="0 0 380 160" aria-hidden="true"><rect width="380" height="160" fill="${c.g}"/>${scenes[c.id]}</svg></div><dl><dt>${t(L.p)}</dt><dd>${t(c.p)}</dd><dt>${t(L.b)}</dt><dd><ul>${c.b.map(x=>`<li>${t(x)}</li>`).join('')}</ul></dd><dd class="stack">${t(c.s)}</dd></dl></article>`).join('');
 
 const others=[
-['Madinty','Multi-restaurant food ordering platform: Spring Boot backend and Next.js dashboards.'],
 ['Laziz','Flutter food ordering app for a single restaurant.'],
 ['Al Arabiya Al Fareeda','Design system, Arabic-first website and projects dashboard for a refrigeration and HVAC company in Jeddah.'],
 ['Saudi law firm','Case management panel with role-based access for sensitive legal data.'],
@@ -324,9 +336,9 @@ $('prods').innerHTML=prods.map(p=>`<article><h3>${t(p[0])}</h3><p>${t(p[1])}</p>
 
 const sks=[
 ['Mobile','Flutter, Dart, BLoC, Provider, Clean Architecture, MVVM, Server-Driven UI, Method Channels, Native Android (Java), iOS integration, Kotlin Multiplatform, FCM, custom packages','Saudi retail app, fleet app, Guider, a published Flutter package'],
-['Backend and APIs','Laravel (PHP), Java, Spring Boot, Node.js, REST, WebSockets, background queues, RBAC, multi-tenancy','Saudi retailer, Sawqny, Madinty, Cadence'],
+['Backend and APIs','Laravel (PHP), Java, Spring Boot, Node.js, REST, WebSockets, background queues, RBAC, multi-tenancy','Saudi retailer, Sawqny, Cadence'],
 ['System architecture','System design, microservices, modular monolith, API contracts, data modeling, SOLID, offline-first sync, data migration','Moved the retail platform from microservices to a modular monolith when the team changed'],
-['Web and e-commerce','Next.js, Angular, TypeScript, Shopify, WooCommerce, RTL interfaces, conversion research (CRO)','Al Fareeda, Madinty, Barbie Original Makeup store'],
+['Web and e-commerce','Next.js, Angular, TypeScript, Shopify, WooCommerce, RTL interfaces, conversion research (CRO)','Cadence, Al Fareeda, Barbie Original Makeup store'],
 ['Integration and payments','ERP middleware, inventory and order sync, Payfort, HyperPay, Stripe, Tamara, Banque Saudi Fransi (test environment)','Saudi retailer, field-sales app'],
 ['Data and cloud','PostgreSQL, MySQL, Firestore, indexing and query tuning, AWS (EC2, S3, RDS), Hetzner, Docker, GitHub Actions, Fastlane','Automated retail app releases, Cadence infrastructure'],
 ['Hardware and embedded','C++, OpenCV, BLE, GATT, UHF RFID, embedded systems. Foundations: ROS2, Gazebo, RViz','RFID system, library robot. ROS2, Gazebo and RViz at foundation level'],
@@ -351,6 +363,11 @@ const lines=['I speak Flutter, Laravel and Spring Boot.','Omar built one of my c
 const hop=()=>{const b=$('bot');$('say').textContent=lines[li++%lines.length];b.classList.remove('jump');b.getBoundingClientRect();b.classList.add('jump')};
 $('bot').addEventListener('click',hop);$('bot').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hop()}});
 addEventListener('pointermove',e=>{if(calm||root.classList.contains('still'))return;const r=$('bot').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/4,d=Math.hypot(x,y)||1,k=Math.min(1,d/160);$('eyes').setAttribute('transform',`translate(${x/d*18*k} ${y/d*11*k})`)},{passive:true});
+$('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Close':'Menu'});
+const shut=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);$('menu').textContent='Menu'};
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){shut();$('menu').focus()}});
+const away=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('.hero svg,.scene').forEach(x=>away.observe(x));
 $('still').addEventListener('click',e=>{const on=root.classList.toggle('still');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Play motion':'Pause motion'});
 const count=b=>{const end=b.textContent,v=parseFloat(end.replace(/,/g,'')),dec=end.includes('.')?1:0,suf=end.replace(/[\d.,]/g,''),t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1100);b.textContent=k<1?(v*(1-(1-k)**3)).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf:end;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 if(!calm){const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seen.unobserve(e.target);if(root.classList.contains('still'))continue;e.target.matches('.nums b')?count(e.target):e.target.classList.add('pop')}},{threshold:.15});document.querySelectorAll('.nums b,.sk,.case,.rows div,.pg article,.job').forEach(x=>seen.observe(x))}
